@@ -1,7 +1,7 @@
 `CAMEL` is the underlying system used to run the bioinformatics workflows and stand-alone tools maintained by the 
 bioinformatics platform at Sciensano.
 
-**WARNING**: This is a complex codebase, so you might run into bugs or compatibility issues. You can open an [issue](../../issues) to resolve these.
+**WARNING**: This is a complex codebase, so you might run into bugs or compatibility issues. You can open an [issue](../issues) to resolve these.
 
 ## What is CAMEL?
 
