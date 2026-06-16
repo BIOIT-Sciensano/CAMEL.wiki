@@ -117,9 +117,6 @@ camel download_dbs \
   --keys ncbi_human_read_scrubber,vfdb_core,mob_suite
 ```
 
-**⚠️ Note**: The pipeline does currently not automatically verify that all required databases for selected analyses are 
-present. Missing databases may cause failures later in the run.
-
 ## 7. Select specific analyses
 
 You can control which analyses are executed using the `--analyses` option (comma-separated list).
