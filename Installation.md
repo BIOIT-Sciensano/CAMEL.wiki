@@ -63,8 +63,41 @@ Create one from the provided sample and edit the paths:
 ```bash
 mkdir -p ~/.config/camel
 cp camel/config/main.yml.sample ~/.config/camel/main.yml
-# then edit ~/.config/camel/main.yml: dir_temp, dir_db, dir_testdata, dir_error_logs, ...
+# then edit ~/.config/camel/main.yml: dir_temp, dir_envs_pixi, dir_db, dir_testdata, dir_error_logs
 ```
+
+The sample contains all settings needed for an installation with Pixi; only the paths need to be changed:
+
+```yaml
+# Configuration
+dir_temp: /path/to/temp
+dependency_service: pixi
+
+# Dependencies
+dir_envs_pixi: /path/to/camel/envs
+create_missing_envs: true
+
+# Resource locations
+dir_db: /path/to/camel/dbs
+dir_testdata: /path/to/camel/testdata
+
+# FTP server
+ftp_server: https://bioit-ftp.sciensano.be/camel
+
+# Logging
+dir_error_logs: /path/to/camel/logs
+```
+
+| Setting               | Description                                                                                   |
+|-----------------------|-----------------------------------------------------------------------------------------------|
+| `dir_temp`            | Temporary working directory (must exist)                                                      |
+| `dependency_service`  | Dependency management system: `pixi` (recommended for external use) or `lmod` (HPC with LMOD) |
+| `dir_envs_pixi`       | Directory where the Pixi environments are stored                                              |
+| `create_missing_envs` | If `true`, CAMEL creates missing Pixi environments automatically on first use                 |
+| `dir_db`              | Directory where the databases are stored (filled by `CAMEL download_dbs`)                     |
+| `dir_testdata`        | Directory containing test data                                                                |
+| `ftp_server`          | Server from which `CAMEL download_dbs` downloads the databases (keep the default)             |
+| `dir_error_logs`      | Directory for error logs                                                                      |
 
 Alternatively, place the file anywhere and point `$CAMEL_CONFIG` at it:
 
