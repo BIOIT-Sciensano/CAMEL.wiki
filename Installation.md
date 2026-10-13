@@ -6,7 +6,7 @@ the `CAMEL` command-line interface.
 > CAMEL is a large framework that orchestrates external bioinformatics tools. These
 > instructions install the **Python package and its CLI**; the underlying tools
 > (samtools, AMRFinder+, etc.) are resolved at runtime via your environment
-> (e.g. LMOD modules / pixi). See [dependencies](dependencies.md) for details.
+> (e.g. LMOD modules / pixi). See [dependencies](Dependencies) for details.
 
 Installation through (Bio)conda is not yet available.
 
@@ -132,4 +132,4 @@ Download the databases required by a pipeline:
 CAMEL download_dbs --name <pipeline_name>
 ```
 
-See [cli.md](cli.md) for full CLI usage.
+See [Command line interface](Command-line-interface) for full CLI usage.

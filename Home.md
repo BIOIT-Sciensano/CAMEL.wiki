@@ -23,4 +23,4 @@ limited flexibility.
 
 - [Installation](installation)
 - [Running a tool](tools)
-- [Running a pipeline](running_pipelines)
+- [Running a pipeline](Running-a-pipeline)

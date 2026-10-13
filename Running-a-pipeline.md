@@ -6,17 +6,17 @@ It assumes you have already:
 - Verified your installation with:
 
 ```bash
-camel --version
+CAMEL --version
 ```
 
 ----
 
 The basic command to run a pipeline is:
 ```bash
-camel run <PIPELINE_NAME> [OPTIONS]
+CAMEL run <PIPELINE_NAME> [OPTIONS]
 ```
 
-In this tutorial, we will run the [*Yersinia* pipeline](yersinia-pipeline).
+In this tutorial, we will run the *Yersinia* pipeline.
 
 ----
 
@@ -33,7 +33,7 @@ curl -L -o GCA_051889295.1.fasta "https://www.ebi.ac.uk/ena/browser/api/fasta/GC
 To list all available pipelines and tools, run:
 
 ```bash
-camel list
+CAMEL list
 ```
 
 Example output:
@@ -48,7 +48,7 @@ The `yersinia_pipeline` is listed at the bottom.
 To view its available options:
 
 ```bash
-camel run yersinia_pipeline --help
+CAMEL run yersinia_pipeline --help
 ```
 
 ## 3. Run the pipeline (first attempt)
@@ -56,7 +56,7 @@ camel run yersinia_pipeline --help
 For this tutorial, we will use FASTA input:
 
 ```bash
-camel run yersinia_pipeline \
+CAMEL run yersinia_pipeline \
   --input-type fasta \
   --fasta GCA_051889295.1.fasta \
   --threads 1
@@ -78,12 +78,12 @@ INFO - Essential databases are missing, aborting pipeline
 
 To list the databases for this pipeline, use:
 ```bash
-camel download_dbs --name yersinia_pipeline --list-only
+CAMEL download_dbs --name yersinia_pipeline --list-only
 ```
 
 To install the missing (required) databases, use:
 ```bash
-camel download_dbs --name yersinia_pipeline --keys ref_fasta,ref_gff3,busco
+CAMEL download_dbs --name yersinia_pipeline --keys ref_fasta,ref_gff3,busco
 ```
 
 By default, databases are stored in the directory defined in your config file. You can override this using `--out`.
@@ -93,7 +93,7 @@ By default, databases are stored in the directory defined in your config file. Y
 Now rerun the pipeline:
 
 ```bash
-camel run yersinia_pipeline \
+CAMEL run yersinia_pipeline \
   --input-type fasta \
   --fasta GCA_051889295.1.fasta \
   --threads 1
@@ -112,7 +112,7 @@ This is expected and does not prevent the pipeline from running.
 To enable additional analyses, download the corresponding databases:
 
 ```bash
-camel download_dbs \
+CAMEL download_dbs \
   --name yersinia_pipeline \
   --keys ncbi_human_read_scrubber,vfdb_core,mob_suite
 ```
@@ -122,7 +122,7 @@ camel download_dbs \
 You can control which analyses are executed using the `--analyses` option (comma-separated list).
 
 ```bash
-camel run yersinia_pipeline \
+CAMEL run yersinia_pipeline \
   --input-type fasta \
   --fasta GCA_051889295.1.fasta \
   --analyses mob_suite,vfdb_core,human_read_scrubbing \
