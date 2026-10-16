@@ -5,23 +5,33 @@ the `CAMEL` command-line interface.
 
 > CAMEL is a large framework that orchestrates external bioinformatics tools. These
 > instructions install the **Python package and its CLI**; the underlying tools
-> (samtools, AMRFinder+, etc.) are resolved at runtime via your environment
-> (e.g. LMOD modules / pixi). See [dependencies](Dependencies) for details.
+> (samtools, AMRFinder+, etc.) are installed automatically at runtime using
+> [Pixi](https://pixi.sh/). See [dependencies](Dependencies) for details.
 
 Installation through (Bio)conda is not yet available.
 
 ## Requirements
 
-- **Linux or macOS** (Windows is not supported; some dependencies such as `pysam` are Unix-only)
+- **Linux or macOS** (Windows is not supported, some dependencies such as `pysam` are Unix-only)
 - **Python ≥ 3.12** (declared in `pyproject.toml`)
 - `git`
-- A C toolchain may be required to build native dependencies (`pysam`, `cyvcf2`)
-  if prebuilt wheels are not available for your platform.
+- [Pixi](https://pixi.sh/latest/installation/), available on your `PATH` (used to install the bioinformatics tools)
+- A C toolchain may be required to build native dependencies (`pysam`, `cyvcf2`) if prebuilt wheels are not available for your platform
+- **Disk space**:
+  - Dependencies: Tools are deployed in separate environments (~15 GB per pipeline), with many environments shared across pipelines.
+  - Databases: Required databases are not bundled and must be downloaded separately, which can consume substantial storage space.
+
+To install Pixi:
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+pixi --version
+```
 
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/BioinformaticsPlatformWIV-ISP/CAMEL.git
+git clone https://github.com/BIOIT-Sciensano/CAMEL.git
 cd CAMEL
 ```
 
@@ -47,6 +57,15 @@ reinstalling:
 
 ```bash
 pip install -e .
+```
+
+**Tip:** installing the dependencies with `pip` can take a while. If you have [uv](https://docs.astral.sh/uv/)
+installed, steps 2 and 3 can be replaced by the (much faster):
+
+```bash
+uv venv --python 3.12 venv
+source venv/bin/activate
+uv pip install .
 ```
 
 ## 4. Configure CAMEL
@@ -92,14 +111,20 @@ dir_error_logs: /path/to/camel/logs
 |-----------------------|-----------------------------------------------------------------------------------------------|
 | `dir_temp`            | Temporary working directory (must exist)                                                      |
 | `dependency_service`  | Dependency management system: `pixi` (recommended for external use) or `lmod` (HPC with LMOD) |
-| `dir_envs_pixi`       | Directory where the Pixi environments are stored                                              |
+| `dir_envs_pixi`       | Directory where the Pixi environments are stored (~15 GB, see requirements)                   |
 | `create_missing_envs` | If `true`, CAMEL creates missing Pixi environments automatically on first use                 |
 | `dir_db`              | Directory where the databases are stored (filled by `CAMEL download_dbs`)                     |
 | `dir_testdata`        | Directory containing test data                                                                |
 | `ftp_server`          | Server from which `CAMEL download_dbs` downloads the databases (keep the default)             |
 | `dir_error_logs`      | Directory for error logs                                                                      |
 
-Alternatively, place the file anywhere and point `$CAMEL_CONFIG` at it:
+Create the directories referenced in the config:
+
+```bash
+mkdir -p /path/to/temp /path/to/camel/{envs,dbs,testdata,logs}
+```
+
+Alternatively, place the file anywhere and point `$CAMEL_CONFIG` at it.
 
 ```bash
 export CAMEL_CONFIG=/path/to/main.yml
@@ -109,7 +134,6 @@ export CAMEL_CONFIG=/path/to/main.yml
 
 ```bash
 CAMEL --version
-# CAMEL 1.4.0
 ```
 
 ## 6. Run CAMEL
@@ -126,10 +150,11 @@ Show the options for a specific script or pipeline:
 CAMEL run amrfinder --help
 ```
 
-Download the databases required by a pipeline:
+List the databases used by a pipeline:
 
 ```bash
-CAMEL download_dbs --name <pipeline_name>
+CAMEL download_dbs --name <pipeline_name> --list-only
 ```
 
-See [Command line interface](Command-line-interface) for full CLI usage.
+See [Running a pipeline](Running-a-pipeline) for a complete walkthrough and
+[Command line interface](Command-line-interface) for full CLI usage.
